@@ -73,10 +73,8 @@ Parameter objects represent metadata about the values of the coverage in terms o
 - A parameter object must have a member with the name `"type"` and the value `"Parameter"`.
 - A parameter object must have a member with the name `"id"` where the value must be a unique identifier within the scope of the CoverageJSON object. TODO forward ref, unclean
 - A parameter object may have a member with the name `"description"` where the value is a, perhaps lengthy, textual description of the parameter.
-- A parameter object must have a member with the name `"observedProperty"` where the value is an object which must have the members `"id"` and `"label"`. The value of `"id"` must be a string and be a common identifier. The value of `"label"` must be a string which should be short.
-- A parameter object may have a member with the name `"unit"` where the value is an object which must have the members `"id"` and `"label"`. The value of `"id"` must be a string and be a common identifier. The value of `"label"` must be a string of the symbolic notation of the unit.
-
-TODO do we require IDs?
+- A parameter object must have a member with the name `"observedProperty"` where the value is an object which must have the member `"label"` and which may have the members `"id"` and `"description"`. The value of `"label"` must be a string which should be short. If given, the value of `"id"` should be a common identifier. If given, the value of `"description"` must be a textual description of the property.
+- A parameter object may have a member with the name `"unit"` where the value is an object which must have the members `"label"` and "`symbol`" and which may have the member `"id"`. The value of `"symbol"` must be the symbolic notation of the unit, whereas the value of `"label"` must be a short name of the unit. If given, the value of `"id"` should be a common identifier.
 
 Example:
 ```js
@@ -90,7 +88,8 @@ Example:
   },
   "unit" : {
     "id" : "http://qudt.org/vocab/unit#DegreeCelsius",
-    "label" : "°C"
+    "label" : "degrees Celsius",
+    "symbol" : "°C"
   }
 }
 ```
