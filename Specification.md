@@ -72,8 +72,12 @@ Parameter objects represent metadata about the values of the coverage in terms o
 
 - A parameter object must have a member with the name `"type"` and the value `"Parameter"`.
 - A parameter object may have a member with the name `"description"` where the value is a, perhaps lengthy, textual description of the parameter.
-- A parameter object must have a member with the name `"observedProperty"` 
+- A parameter object must have a member with the name `"observedProperty"` where the value is an object which must have the members `"id"` and `"label"`. The value of `"id"` must be a common identifier and should be a URI. The value of `"label"` must be a string which should be short.
+- A parameter object may have a member with the name `"unit"` where the value is an object with members `"id"` and `"label"`. The value of `"id"` is a common identifier and should be a URI. The value of `"label"` must be a string of the symbolic notation of the unit.
 
+TODO do we require IDs?
+
+Example:
 ```js
 {
   "type" : "Parameter",
