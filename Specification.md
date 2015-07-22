@@ -101,7 +101,7 @@ An object of type `"FeatureCollection"` must have a member with the name `"featu
 
 The CoverageJSON media type shall be `application/vnd.coverage+json` with the optional parameter `encoding`.
 
-A CoverageJSON object may be serialized in JSON or in CBOR. The media type for JSON shall be `application/vnd.coverage+json`, and for CBOR `application/vnd.coverage+json;encoding=cbor`. The file extension for JSON shall be `covjson`, and for CBOR `covjsonb`.
+A CoverageJSON object may be serialized in JSON or in CBOR. The media type for the JSON serialization shall be `application/vnd.coverage+json`, and for CBOR `application/vnd.coverage+json;encoding=cbor`. The file extension for JSON shall be `covjson`, and for CBOR `covjsonb`.
 
 A future serialization format shall use the `encoding` parameter for defining the format, and introduce a new file extension.
 
