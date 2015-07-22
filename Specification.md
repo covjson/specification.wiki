@@ -63,10 +63,31 @@ TODO
 ## 2. Domain Objects
 
 - A domain object must have a member with the name `"type"`.
-- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`. The case of the type member values must be as shown here.
+- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
 
 
 ## 3. Parameter Objects
+
+Parameter objects represent metadata about the values of the coverage in terms of the observed property (like water temperature), the units, and others.
+
+- A parameter object must have a member with the name `"type"` and the value `"Parameter"`.
+- A parameter object may have a member with the name `"description"` where the value is a, perhaps lengthy, textual description of the parameter.
+- A parameter object must have a member with the name `"observedProperty"` 
+
+```js
+{
+  "type" : "Parameter",
+  "description" : "The sea water temperature in degrees celsius.",
+  "observedProperty" : {
+    "id" : "http://foo/sea_water_temperature",
+    "label" : "Sea Water Temperature"
+  },
+  "unit" : {
+    "id" : "http://qudt.org/vocab/unit#DegreeCelsius",
+    "label" : "°C"
+  }
+}
+```
 
 ## 4. Range Objects
 
@@ -97,7 +118,13 @@ A CoverageJSON object with the type `"FeatureCollection"` is a feature collectio
 
 An object of type `"FeatureCollection"` must have a member with the name `"features"`. The value corresponding to `"features"` is an array. Each element in the array is a feature object as defined above.
 
-## 7. Media Type, File Extensions, and Encodings
+## 7. Semantic Context
+
+A semantic context in terms of JSON-LD should be established by including a `"@context"` element in the root of a CoverageJSON object with the recommended value `"http://.../contexts/coveragejson.jsonld"` which uses common vocabularies like RDF Schema, DCMI Metadata Terms, and W3C Time. 
+
+TODO expand
+
+## 8. Media Type, File Extensions, and Encodings
 
 The CoverageJSON media type shall be `application/vnd.coverage+json` with the optional parameter `encoding`.
 
