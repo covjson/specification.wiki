@@ -72,7 +72,7 @@ TODO
 - A coverage object must have a member with the name "parameters" where the value is a list of parameter objects.
 - A coverage object must have a member with the name "range" where the value is a range object.
 
-## 5. CoverageJSON Objects
+## 6. CoverageJSON Objects
 
 CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a feature, or collection of features.
 
@@ -80,20 +80,20 @@ CoverageJSON always consists of a single object. This object (referred to as the
 - The CoverageJSON object must have a member with the name "type". This member's value is a string that determines the type of the CoverageJSON object.
 - The value of the type member must be "Feature" or "FeatureCollection". The case of the type member values must be as shown here.
 
-### 5.1. Feature Objects
+### 6.1. Feature Objects
 
 A CoverageJSON object with the type "Feature" is a feature object.
 
 - A feature object must have a member with the name "coverage". The value of the coverage member is a coverage object as defined above.
 - If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name "id". It is recommended that URIs are used as identifiers.
 
-### 5.2. Feature Collection Objects
+### 6.2. Feature Collection Objects
 
 A CoverageJSON object with the type "FeatureCollection" is a feature collection object.
 
 An object of type "FeatureCollection" must have a member with the name "features". The value corresponding to "features" is an array. Each element in the array is a feature object as defined above.
 
-## 6. Media Type, File Extensions, and Encodings
+## 7. Media Type, File Extensions, and Encodings
 
 The CoverageJSON media type shall be `application/vnd.coverage+json` with the optional parameter `encoding`.
 
