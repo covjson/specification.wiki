@@ -65,6 +65,7 @@ TODO
 - A domain object must have a member with the name `"type"`.
 - The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
 
+TODO
 
 ## 3. Parameter Objects
 
@@ -96,10 +97,12 @@ Example:
 
 ## 4. Range Objects
 
+TODO
+
 ## 5. Coverage Objects
 
 - A coverage object must have a member with the name `"domain"` where the value is a domain object.
-- A coverage object must have a member with the name `"parameters"` where the value is a list of parameter objects.
+- A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 - A coverage object must have a member with the name `"range"` where the value is a range object.
 
 ## 6. CoverageJSON Objects
@@ -116,12 +119,14 @@ A CoverageJSON object with the type `"Feature"` is a feature object.
 
 - A feature object must have a member with the name `"coverage"`. The value of the coverage member is a coverage object as defined above.
 - If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name `"id"`.
+- A feature object must have the `"parameters"` member in its `"coverage"` object if the feature object is not part of a feature collection or if the feature collection does not have a `"parameters"` member.
 
 ### 6.2. Feature Collection Objects
 
 A CoverageJSON object with the type `"FeatureCollection"` is a feature collection object.
 
-An object of type `"FeatureCollection"` must have a member with the name `"features"`. The value corresponding to `"features"` is an array. Each element in the array is a feature object as defined above.
+- A feature collection object must have a member with the name `"features"`. The value corresponding to `"features"` is an array. Each element in the array is a feature object as defined above.
+- A feature collection object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 
 ## 7. Semantic Context
 
