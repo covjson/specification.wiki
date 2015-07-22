@@ -39,7 +39,7 @@ WORK-IN-PROGRESS
 
 ## 1. Introduction
 
-CoverageJSON is a format for encoding a variety of coverage-type features like grids, time series, and vertical profiles, distinguished by the geometry of their spatiotemporal domain. A CoverageJSON object may represent a feature or a collection of features. CoverageJSON currently supports the following domain types: Grid, Profile, Trajectory, PointSeries, and Polygon. Features in CoverageJSON contain a coverage object and additional metadata, and a feature collection represents a list of features.
+CoverageJSON is a format for encoding a variety of coverage-type features like grids, time series, and vertical profiles, distinguished by the geometry of their spatiotemporal domain. A CoverageJSON object may represent a feature, or a collection of features. CoverageJSON currently supports the following domain types: Grid, Profile, Trajectory, PointSeries, and Polygon. Features in CoverageJSON contain a coverage object and additional metadata, and a feature collection represents a list of features.
 
 A complete CoverageJSON data structure is always an object (in JSON terms). In CoverageJSON, an object consists of a collection of name/value pairs -- also called members. For each member, the name is always a string. Member values are either a string, number, object, array or one of the literals: true, false, and null. An array consists of elements where each element is a value as described above.
 
@@ -62,36 +62,40 @@ TODO
 
 ## 2. Domain Objects
 
+- A domain object must have a member with the name `"type"`.
+- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`. The case of the type member values must be as shown here.
+
+
 ## 3. Parameter Objects
 
 ## 4. Range Objects
 
 ## 5. Coverage Objects
 
-- A coverage object must have a member with the name "domain" where the value is a domain object.
-- A coverage object must have a member with the name "parameters" where the value is a list of parameter objects.
-- A coverage object must have a member with the name "range" where the value is a range object.
+- A coverage object must have a member with the name `"domain"` where the value is a domain object.
+- A coverage object must have a member with the name `"parameters"` where the value is a list of parameter objects.
+- A coverage object must have a member with the name `"range"` where the value is a range object.
 
 ## 6. CoverageJSON Objects
 
 CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a feature, or collection of features.
 
 - The CoverageJSON object may have any number of members (name/value pairs).
-- The CoverageJSON object must have a member with the name "type". This member's value is a string that determines the type of the CoverageJSON object.
-- The value of the type member must be "Feature" or "FeatureCollection". The case of the type member values must be as shown here.
+- The CoverageJSON object must have a member with the name `"type"`. This member's value is a string that determines the type of the CoverageJSON object.
+- The value of the type member must be `"Feature"` or `"FeatureCollection"`. The case of the type member values must be as shown here.
 
 ### 6.1. Feature Objects
 
-A CoverageJSON object with the type "Feature" is a feature object.
+A CoverageJSON object with the type `"Feature"` is a feature object.
 
-- A feature object must have a member with the name "coverage". The value of the coverage member is a coverage object as defined above.
-- If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name "id". It is recommended that URIs are used as identifiers.
+- A feature object must have a member with the name `"coverage"`. The value of the coverage member is a coverage object as defined above.
+- If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name `"id"`. It is recommended that URIs are used as identifiers.
 
 ### 6.2. Feature Collection Objects
 
-A CoverageJSON object with the type "FeatureCollection" is a feature collection object.
+A CoverageJSON object with the type `"FeatureCollection"` is a feature collection object.
 
-An object of type "FeatureCollection" must have a member with the name "features". The value corresponding to "features" is an array. Each element in the array is a feature object as defined above.
+An object of type `"FeatureCollection"` must have a member with the name `"features"`. The value corresponding to `"features"` is an array. Each element in the array is a feature object as defined above.
 
 ## 7. Media Type, File Extensions, and Encodings
 
