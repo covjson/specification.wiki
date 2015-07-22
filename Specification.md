@@ -72,8 +72,8 @@ Parameter objects represent metadata about the values of the coverage in terms o
 
 - A parameter object must have a member with the name `"type"` and the value `"Parameter"`.
 - A parameter object may have a member with the name `"description"` where the value is a, perhaps lengthy, textual description of the parameter.
-- A parameter object must have a member with the name `"observedProperty"` where the value is an object which must have the members `"id"` and `"label"`. The value of `"id"` must be a common identifier and should be a URI. The value of `"label"` must be a string which should be short.
-- A parameter object may have a member with the name `"unit"` where the value is an object with members `"id"` and `"label"`. The value of `"id"` is a common identifier and should be a URI. The value of `"label"` must be a string of the symbolic notation of the unit.
+- A parameter object must have a member with the name `"observedProperty"` where the value is an object which must have the members `"id"` and `"label"`. The value of `"id"` must be a string and be a common identifier. The value of `"label"` must be a string which should be short.
+- A parameter object may have a member with the name `"unit"` where the value is an object which must have the members `"id"` and `"label"`. The value of `"id"` must be a string and be a common identifier. The value of `"label"` must be a string of the symbolic notation of the unit.
 
 TODO do we require IDs?
 
@@ -114,7 +114,7 @@ CoverageJSON always consists of a single object. This object (referred to as the
 A CoverageJSON object with the type `"Feature"` is a feature object.
 
 - A feature object must have a member with the name `"coverage"`. The value of the coverage member is a coverage object as defined above.
-- If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name `"id"`. It is recommended that URIs are used as identifiers.
+- If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name `"id"`.
 
 ### 6.2. Feature Collection Objects
 
@@ -124,7 +124,9 @@ An object of type `"FeatureCollection"` must have a member with the name `"featu
 
 ## 7. Semantic Context
 
-A semantic context in terms of JSON-LD should be established by including a `"@context"` element in the root of a CoverageJSON object with the recommended value `"http://.../contexts/coveragejson.jsonld"` which uses common vocabularies like RDF Schema, DCMI Metadata Terms, and W3C Time. 
+A semantic context in terms of JSON-LD should be established by including a `"@context"` element in the root of a CoverageJSON object with the recommended value `"http://.../contexts/coveragejson.jsonld"` which uses common vocabularies like RDF Schema, DCMI Metadata Terms, and W3C Time.
+
+All identifiers referred to in a CoverageJSON object should be URIs from established vocabularies if available.
 
 TODO expand
 
