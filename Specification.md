@@ -60,13 +60,40 @@ TODO
 - Concise Binary Object Representation (CBOR) is defined in [IETF RFC 7049](http://tools.ietf.org/rfc/rfc7049.txt).
 - The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [IETF RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
 
-## 2. CoverageJSON Objects
+## 2. Domain Objects
 
-### 2.1. Feature Objects
+## 3. Parameter Objects
 
-### 2.2. Feature Collection Objects
+## 4. Range Objects
 
-## 3. Media Type, File Extensions, and Encodings
+## 5. Coverage Objects
+
+- A coverage object must have a member with the name "domain" where the value is a domain object.
+- A coverage object must have a member with the name "parameters" where the value is a list of parameter objects.
+- A coverage object must have a member with the name "range" where the value is a range object.
+
+## 5. CoverageJSON Objects
+
+CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a feature, or collection of features.
+
+- The CoverageJSON object may have any number of members (name/value pairs).
+- The CoverageJSON object must have a member with the name "type". This member's value is a string that determines the type of the CoverageJSON object.
+- The value of the type member must be "Feature" or "FeatureCollection". The case of the type member values must be as shown here.
+
+### 5.1. Feature Objects
+
+A CoverageJSON object with the type "Feature" is a feature object.
+
+- A feature object must have a member with the name "coverage". The value of the coverage member is a coverage object as defined above.
+- If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name "id". It is recommended that URIs are used as identifiers.
+
+### 5.2. Feature Collection Objects
+
+A CoverageJSON object with the type "FeatureCollection" is a feature collection object.
+
+An object of type "FeatureCollection" must have a member with the name "features". The value corresponding to "features" is an array. Each element in the array is a feature object as defined above.
+
+## 6. Media Type, File Extensions, and Encodings
 
 The CoverageJSON media type shall be `application/vnd.coverage+json` with the optional parameter `encoding`.
 
@@ -75,3 +102,7 @@ A CoverageJSON object may be serialized in JSON or in CBOR. The media type for J
 A future serialization format shall use the `encoding` parameter for defining the format, and introduce a new file extension.
 
 ## Appendix A. Feature Examples
+
+## Attribution
+
+This specification uses ideas and sentence structures from the [GeoJSON specification](http://geojson.org/geojson-spec.html) which is licensed under a [Creative Commons Attribution 3.0 United States License](http://creativecommons.org/licenses/by/3.0/us/).
