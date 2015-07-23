@@ -69,6 +69,8 @@ TODO
 - coverage object is always included
 - check qudt:quantity
 - levels of measurement, categories etc.
+- coveragejson implementations should send proper Accept headers
+- define profiles (stand-alone, with URLs)
 
 ## 2. Domain Objects
 
