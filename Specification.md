@@ -72,9 +72,7 @@ A domain object defines a coordinate space and the order of the enumeration of a
 - If not defined, the default spatial CRS is used.
 - If not defined, the default temporal CRS is used.
 - The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with longitude and latitude units of decimal degrees and altitude units of metres.
-- The default temporal CRS is coordinated universal time (UTC), with times in ISO 8601 format.
-
-TODO ISO 8601 allows many time formats, we may have to restrict that
+- The default temporal CRS is coordinated universal time (UTC) with times in [xsd:dateTime](http://www.w3.org/TR/xmlschema11-2/#dateTime) or [xsd:date](http://www.w3.org/TR/xmlschema11-2/#date) string format (subset of ISO 8601).
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
 
