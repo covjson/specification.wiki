@@ -62,10 +62,21 @@ TODO
 
 ## 2. Domain Objects
 
+A domain object defines a coordinate space and the order of the enumeration of all coordinates in that space.
+
 - A domain object must have a member with the name `"type"`.
 - The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
+- Additional members of a domain object are determined by the type of domain.
 
-TODO
+### 2.1. Grid
+
+### 2.2. Profile
+
+### 2.3. Trajectory
+
+### 2.4. PointSeries
+
+### 2.5. Polygon
 
 ## 3. Parameter Objects
 
