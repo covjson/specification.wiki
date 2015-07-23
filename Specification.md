@@ -60,6 +60,16 @@ TODO
 - Concise Binary Object Representation (CBOR) is defined in [IETF RFC 7049](http://tools.ietf.org/rfc/rfc7049.txt).
 - The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [IETF RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
 
+## TODO
+
+- CoverageJSON is either Feature, Collection, Domain, Range
+- domain is object or URL
+- range is object or URL
+- parameters stay inside coverage object
+- coverage object is always included
+- check qudt:quantity
+- levels of measurement, categories etc.
+
 ## 2. Domain Objects
 
 A domain object defines a coordinate space and the order of the enumeration of all coordinates in that space.
