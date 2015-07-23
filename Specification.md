@@ -97,15 +97,16 @@ Example:
 
 ## 4. Range Objects
 
-TODO
+Range objects represent measured values of a coverage.
 
-type="Range"
+- A range object must have a member with the name `"type"` and the value `"Range"`.
+- 
 
 ## 5. Coverage Objects
 
 - A coverage object must have a member with the name `"domain"` where the value is a domain object.
 - A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
-- A coverage object must have a member with the name `"ranges"` where the value is an object where each member has a parameter object id as name and a range object as value.
+- A coverage object must have a member with the name `"ranges"` where the value is an object where each member has a parameter object id as name, and either a range object or a URL as value.
 
 ## 6. CoverageJSON Objects
 
