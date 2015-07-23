@@ -102,6 +102,7 @@ Range objects represent measured values of a coverage.
 - A range object must have a member with the name `"type"` and the value `"Range"`.
 - A range object must have a member with the name `"values"` where the value is an array of numbers and nulls.
 - A range object may have two members with the names `"offset"` and `"factor"` where the value of each is a number and in which case the `"values"` array must not contain nulls.
+- A range object may have two members with the names `"min"` and `"max"` where the value of each is a number. The value of `"min"` must be equal to the minimum value in the `"values"` array, ignoring null. The value of `"max"` must be equal to the maximum value in the `"values"` array, ignoring null.
 
 ## 5. Coverage Objects
 
