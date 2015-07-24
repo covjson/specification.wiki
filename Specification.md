@@ -131,21 +131,21 @@ A domain object defines a coordinate space and the order of the enumeration of a
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
 
-### 4.1.1. Grid
+#### 4.1.1. Grid
 
 - A Grid domain object must have the members `"x"` and `"y"` where the value of each is an array.
 - A Grid domain object may have the member `"z"` where the value is an array.
 - A Grid domain object may have the member `"t"` where the value is an array.
 
-### 4.1.2. Profile
+#### 4.1.2. Profile
 
-### 4.1.3. Trajectory
+#### 4.1.3. Trajectory
 
-### 4.1.4. PointSeries
+#### 4.1.4. PointSeries
 
-### 4.1.5. Polygon
+#### 4.1.5. Polygon
 
-## 4.2. Range Objects
+### 4.2. Range Objects
 
 Range objects represent measured values of a coverage.
 
