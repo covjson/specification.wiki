@@ -39,7 +39,7 @@ WORK-IN-PROGRESS
 
 ## 1. Introduction
 
-CoverageJSON is a format for encoding a variety of coverage-type features like grids, time series, and vertical profiles, distinguished by the geometry of their spatiotemporal domain. A CoverageJSON object may represent a feature, or a collection of features. CoverageJSON currently supports the following domain types: Grid, Profile, Trajectory, PointSeries, and Polygon. Features in CoverageJSON contain a coverage object and additional metadata, and a feature collection represents a list of features.
+CoverageJSON is a format for encoding a variety of coverage-type features like grids, time series, and vertical profiles, distinguished by the geometry of their spatiotemporal domain. A CoverageJSON object may represent a domain, a range, a feature, or a collection of features. CoverageJSON currently supports the following domain types: Grid, Profile, Trajectory, PointSeries, and Polygon. A range in CoverageJSON  represents coverage values and supports the common offset/factor encoding. A coverage in CoverageJSON is the combination of a domain, parameters, and ranges. Features in CoverageJSON contain a coverage object and additional metadata, and a feature collection represents a list of features.
 
 A complete CoverageJSON data structure is always an object (in JSON terms). In CoverageJSON, an object consists of a collection of name/value pairs -- also called members. For each member, the name is always a string. Member values are either a string, number, object, array or one of the literals: true, false, and null. An array consists of elements where each element is a value as described above.
 
@@ -179,11 +179,9 @@ TODO expand
 
 ## 8. Media Type, File Extensions, and Encodings
 
-The CoverageJSON media type shall be `application/vnd.coverage+json` with the optional parameter `encoding`.
+The CoverageJSON media type shall be `application/vnd.coverage+json` when encoded in JSON, and `application/vnd.coverage+cbor` when encoded in CBOR.
 
-A CoverageJSON object may be serialized in JSON or in CBOR. The media type for the JSON serialization shall be `application/vnd.coverage+json`, and for CBOR `application/vnd.coverage+json;encoding=cbor`. The file extension for JSON shall be `covjson`, and for CBOR `covjsonb`.
-
-A future serialization format shall use the `encoding` parameter for defining the format, and introduce a new file extension.
+The file extension for JSON shall be `covjson`, and for CBOR `covjsonb`.
 
 ## Appendix A. Feature Examples
 
