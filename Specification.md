@@ -227,6 +227,21 @@ sequence element order is txy
 }
 ```
 
+#### 3.1.3. MultiPointSeries
+
+sequence element order is xyz
+
+```js
+{
+  "type": "MultiPointSeries",
+  "sequence": [
+    [1, 20, 2],
+    [2, 22, 5]
+   ],
+  "t": ["2008-01-01T04:00:00Z","2008-01-01T05:00:00Z"]
+}
+```
+
 #### 3.1.7. Polygon
 
 polygon = xy geojson polygon (can have holes)
