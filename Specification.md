@@ -126,20 +126,23 @@ A domain object defines a coordinate space and the order of the enumeration of a
 
 - A domain object must have a member with the name `"type"`.
 - The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
-- The domain object members named `"x"`, `"y"`, and `"z"` refer to spatial coordinates and shall in that order refer to easting, northing, altitude for coordinates in a projected coordinate reference system (CRS), or longitude, latitude, altitude for coordinates in a geographic CRS.
-- The domain object member named `"t"` shall refer to temporal coordinates.
-- The domain object members named `"x"`, `"y"`, `"z"`, `"t"` are called coordinate members. Each coordinate member has as value either a number, string, or an array of numbers or strings. The values of an array must be of a single type, either number or string. Interpretation of coordinate members is determined by the type of domain.
+- The domain object members named `"x"`, `"y"`, and `"z"`, if existing, refer to spatial coordinates and shall in that order refer to easting, northing, altitude for coordinates in a projected coordinate reference system (CRS), or longitude, latitude, altitude for coordinates in a geographic CRS.
+- The domain object member named `"t"`, if existing, shall refer to temporal coordinates.
 - Additional members of a domain object are determined by the type of domain.
+- A spatial CRS applies to the members `"x"`, `"y"`, and `"z"` in that axis order.
+- A temporal CRS applies to the member `"t"`.
 - If not defined, the default spatial CRS is used.
 - If not defined, the default temporal CRS is used.
-- The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with longitude and latitude units of decimal degrees and altitude units of metres.
+- The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with longitude and latitude units of decimal degrees and altitude units of metres, and all values being numbers.
 - The default temporal CRS is coordinated universal time (UTC) with times in `YYYY-MM-DDTHH:mm:ss[.sss]Z`, `YYYY-MM-DDTHH:mm:ss[.sss]+-HH:mm` or  `YYYY-MM-DD` string formats (subsets of ISO 8601).
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
 
 ### 5.1.1. Grid
 
-- A Grid domain object must have the two members named "x" and "y" 
+- A Grid domain object must have the members `"x"` and `"y"` where the value of each is an array.
+- A Grid domain object may have the member `"z"` where the value is an array.
+- A Grid domain object may have the member `"t"` where the value is an array.
 
 ### 5.1.2. Profile
 
