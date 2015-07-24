@@ -139,7 +139,6 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 A CoverageJSON object with the type `"Range"` is a range object.
 
-- A range object must have a member with the name `"type"` and the value `"Range"`.
 - A range object must have a member with the name `"values"` where the value is an array of numbers and nulls.
 - A range object may have two members with the names `"offset"` and `"factor"` where the value of each is a number. If those two members are present, a value `v` must be converted to `v * factor + offset` when accessing it and all values in the `"values"` array must be integers.
 - If a range object contains the `"offset"` and `"factor"` members it may have a member with the name `"missing"` where the value is an integer.
