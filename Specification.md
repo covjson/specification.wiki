@@ -39,7 +39,7 @@ WORK-IN-PROGRESS
 
 ## 1. Introduction
 
-CoverageJSON is a format for encoding a variety of coverage-type features like grids, time series, and vertical profiles, distinguished by the geometry of their spatiotemporal domain. A CoverageJSON object may represent a domain, a range, a feature, or a collection of features. CoverageJSON currently supports the following domain types: Grid, Profile, Trajectory, PointSeries, and Polygon. A range in CoverageJSON  represents coverage values and supports the common offset/factor encoding. A coverage in CoverageJSON is the combination of a domain, parameters, and ranges. Features in CoverageJSON contain a coverage object and additional metadata, and a feature collection represents a list of features.
+CoverageJSON is a format for encoding a variety of coverages like grids, time series, and vertical profiles, distinguished by the geometry of their spatiotemporal domain. A CoverageJSON object may represent a domain, a range, a coverage, or a collection of coverages. CoverageJSON currently supports the following domain types: Grid, Profile, Trajectory, PointSeries, and Polygon. A range in CoverageJSON  represents coverage values and supports the common offset/factor encoding. A coverage in CoverageJSON is the combination of a domain, parameters, ranges, and additional metadata. A coverage collection represents a list of coverages.
 
 A complete CoverageJSON data structure is always an object (in JSON terms). In CoverageJSON, an object consists of a collection of name/value pairs -- also called members. For each member, the name is always a string. Member values are either a string, number, object, array or one of the literals: true, false, and null. An array consists of elements where each element is a value as described above.
 
@@ -47,7 +47,7 @@ A CoverageJSON object may be serialized as either JSON or CBOR.
 
 ### 1.1. Examples
 
-A CoverageJSON feature collection:
+A CoverageJSON coverage collection:
 
 ```js
 TODO
@@ -62,7 +62,6 @@ TODO
 
 ## TODO
 
-- CoverageJSON is either Feature, Collection, Domain, Range
 - check qudt:quantity
 - levels of measurement, categories etc.
 - define profiles (stand-alone, with URLs)
@@ -107,9 +106,7 @@ TODO references range objects, should be a CoverageJSON as well?
 
 ## 4. Coverage Objects
 
-- A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
-- A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
-- A coverage object must have a member with the name `"ranges"` where the value is a range set object.
+
 
 ## 5. CoverageJSON Objects
 
@@ -133,7 +130,7 @@ A domain object defines a coordinate space and the order of the enumeration of a
 - A temporal CRS applies to the member `"t"`.
 - If not defined, the default spatial CRS is used.
 - If not defined, the default temporal CRS is used.
-- The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with `"x"` longitude, `"y"` latitude, `"z"` altitude above WGS84, longitude and latitude units of decimal degrees and altitude units of metres, and all values being numbers.
+- The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with `"x"` longitude, `"y"` latitude, `"z"` altitude above the WGS84 reference ellipsoid, longitude and latitude units of decimal degrees and altitude units of metres, and all values being numbers.
 - The default temporal CRS is coordinated universal time (UTC) with times in `YYYY-MM-DDTHH:mm:ss[.sss]Z`, `YYYY-MM-DDTHH:mm:ss[.sss]+-HH:mm` or  `YYYY-MM-DD` string formats (subsets of ISO 8601).
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
@@ -164,20 +161,22 @@ Range objects represent measured values of a coverage.
 
 TODO rethink offset/factor/missing, data types, int vs float, ...
 
-### 5.3. Feature Objects
+### 5.3. Coverage Objects
 
-A CoverageJSON object with the type `"Feature"` is a feature object.
+A CoverageJSON object with the type `"Coverage"` is a coverage object.
 
-- A feature object must have a member with the name `"coverage"`. The value of the coverage member is a coverage object as defined above.
-- If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name `"id"`.
-- A feature object must have the `"parameters"` member in its `"coverage"` object if the feature object is not part of a feature collection or if the feature collection does not have a `"parameters"` member.
+- If a coverage has a commonly used identifier, that identifier should be included as a member of the coverage object with the name `"id"`.
+- A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
+- A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
+- A coverage object must have a `"parameters"` member if the coverage object is not part of a coverage collection or if the coverage collection does not have a `"parameters"` member.
+- A coverage object must have a member with the name `"ranges"` where the value is a range set object.
 
-### 5.4. Feature Collection Objects
+### 5.4. Coverage Collection Objects
 
-A CoverageJSON object with the type `"FeatureCollection"` is a feature collection object.
+A CoverageJSON object with the type `"CoverageCollection"` is a coverage collection object.
 
-- A feature collection object must have a member with the name `"features"`. The value corresponding to `"features"` is an array. Each element in the array is a feature object as defined above.
-- A feature collection object may have a member with the name `"parameters"` where the value is a list of parameter objects.
+- A coverage collection object must have a member with the name `"coverages"`. The value corresponding to `"coverages"` is an array. Each element in the array is a coverage object as defined above.
+- A coverage collection object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 
 ## 6. Semantic Context
 
