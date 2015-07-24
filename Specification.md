@@ -106,11 +106,11 @@ TODO references range objects, should be a CoverageJSON as well?
 
 ## 4. CoverageJSON Objects
 
-CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a feature, or collection of features.
+CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a domain, range, coverage, or collection of coverages.
 
 - The CoverageJSON object may have any number of members (name/value pairs).
 - The CoverageJSON object must have a member with the name `"type"`. This member's value is a string that determines the type of the CoverageJSON object.
-- The value of the type member must be `"Feature"` or `"FeatureCollection"`. The case of the type member values must be as shown here.
+- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`, `"Coverage"`, `"CoverageCollection"`. The case of the type member values must be as shown here.
 
 
 ### 4.1. Domain Objects
@@ -192,7 +192,7 @@ The CoverageJSON media type shall be `application/prs.coverage+json` when encode
 
 The file extension for JSON shall be `covjson`, and for CBOR `covcbor`.
 
-## Appendix A. Feature Examples
+## Appendix A. Coverage Examples
 
 ## Attribution
 
