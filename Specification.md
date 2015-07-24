@@ -53,7 +53,7 @@ A CoverageJSON coverage collection:
 TODO
 ```
 
-### 1.1. Definitions
+### 1.2. Definitions
 
 - JavaScript Object Notation (JSON), and the terms object, name, value, array, and number, are defined in [IETF RFC 4627](http://www.ietf.org/rfc/rfc4627.txt).
 - JSON-LD is defined in [http://www.w3.org/TR/json-ld/](http://www.w3.org/TR/json-ld/).
