@@ -135,11 +135,18 @@ Range objects represent measured values of a coverage.
 
 TODO rethink offset/factor/missing, data types, int vs float, ...
 
+## 5. Range set objects
+
+A range set object has one or more mappings where each mapping associates a parameter ID with a range object.
+
+- A range set object must have a member with the name `"type"` and the value `"RangeSet"`.
+- Any member of a range set object except `"type"` has as name a parameter ID and as value either a range object or a URL.
+
 ## 5. Coverage Objects
 
 - A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
 - A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
-- A coverage object must have a member with the name `"ranges"` where the value is an object where each member has a parameter object id as name, and either a range object or a URL as value.
+- A coverage object must have a member with the name `"ranges"` where the value is a range set object.
 
 ## 6. CoverageJSON Objects
 
