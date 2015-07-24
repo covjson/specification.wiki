@@ -184,7 +184,7 @@ sequence element order is txyz with z optional
   "type": "Trajectory",
   "sequence": [
     ["2008-01-01T04:00:00Z", 1, 20, 1],
-    ["2008-01-01T04:30:00Z", 2, 22, 1]
+    ["2008-01-01T04:30:00Z", 2, 22, 4]
    ]
 }
 ```
