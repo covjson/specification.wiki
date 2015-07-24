@@ -63,13 +63,8 @@ TODO
 ## TODO
 
 - CoverageJSON is either Feature, Collection, Domain, Range
-- domain is object or URL
-- range is object or URL
-- parameters stay inside coverage object
-- coverage object is always included
 - check qudt:quantity
 - levels of measurement, categories etc.
-- coveragejson implementations should send proper Accept headers
 - define profiles (stand-alone, with URLs)
 
 ## 2. Domain Objects
@@ -142,7 +137,7 @@ TODO rethink offset/factor/missing, data types, int vs float, ...
 
 ## 5. Coverage Objects
 
-- A coverage object must have a member with the name `"domain"` where the value is a domain object.
+- A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
 - A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 - A coverage object must have a member with the name `"ranges"` where the value is an object where each member has a parameter object id as name, and either a range object or a URL as value.
 
@@ -177,11 +172,15 @@ All identifiers referred to in a CoverageJSON object should be URIs from establi
 
 TODO expand
 
-## 8. Media Type, File Extensions, and Encodings
+## 8. Resolving domain and range URLs
+
+When a domain or range is referenced by a URL, then the client should, whenever is appropriate, load the data at the given URL and replace the URL with the loaded object. When sending HTTP requests, the `Accept` header should be set appropriately to the supported CoverageJSON media types.
+
+## 9. Media Type, File Extensions, and Encodings
 
 The CoverageJSON media type shall be `application/vnd.coverage+json` when encoded in JSON, and `application/vnd.coverage+cbor` when encoded in CBOR.
 
-The file extension for JSON shall be `covjson`, and for CBOR `covjsonb`.
+The file extension for JSON shall be `covjson`, and for CBOR `covcbor`.
 
 ## Appendix A. Feature Examples
 
