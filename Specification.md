@@ -126,13 +126,148 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Grid domain object may have the member `"z"` where the value is an array.
 - A Grid domain object may have the member `"t"` where the value is an array.
 
+```js
+{
+  "type": "Grid",
+  "x": [1,2,3],
+  "y": [20,21],
+  "z": [1],
+  "t": ["2008-01-01T04:00:00Z"]
+}
+```
+
 #### 3.1.2. Profile
 
-#### 3.1.3. Trajectory
 
-#### 3.1.4. PointSeries
+```js
+{
+  "type": "Profile",
+  "x": 1,
+  "y": 21,
+  "z": [1,5,20],
+  "t": "2008-01-01T04:00:00Z"
+}
+```
 
-#### 3.1.5. Polygon
+#### 3.1.3. PointSeries
+
+
+```js
+{
+  "type": "PointSeries",
+  "x": 1,
+  "y": 20,
+  "z": 1,
+  "t": ["2008-01-01T04:00:00Z","2008-01-01T05:00:00Z"]
+}
+```
+
+#### 3.1.4. Point
+
+
+```js
+{
+  "type": "Point",
+  "x": 1,
+  "y": 20,
+  "z": 1,
+  "t": "2008-01-01T04:00:00Z"
+}
+```
+
+#### 3.1.5. Trajectory
+
+```js
+{
+  "type": "Trajectory",
+  "sequence": [
+    ["2008-01-01T04:00:00Z", 1, 20, 1],
+    ["2008-01-01T04:30:00Z", 2, 22, 1]
+   ]
+}
+```
+
+z is optional:
+```js
+{
+  "type": "Trajectory",
+  "sequence": [
+    ["2008-01-01T04:00:00Z", 1, 20],
+    ["2008-01-01T04:30:00Z", 2, 22]
+   ]
+}
+```
+
+#### 3.1.6. Section
+
+```js
+{
+  "type": "Section",
+  "sequence": [
+    ["2008-01-01T04:00:00Z", 1, 20],
+    ["2008-01-01T04:30:00Z", 2, 22]
+   ],
+  "z": [10,20,30]
+}
+```
+
+#### 3.1.7. Polygon
+
+polygon = geojson polygon (can have holes)
+
+```js
+{
+  "type": "Polygon",
+  "polygon": [
+      [ [100.0, 0.0], [101.0, 0.0], [101.0, 1.0], [100.0, 1.0], [100.0, 0.0] ]
+      ],
+  "z": 2,
+  "t": "2008-01-01T04:00:00Z"
+}
+```
+
+the whole polygon is the smallest unit in terms of measurements
+
+#### 3.1.8. PolygonProfile
+
+polygon = geojson polygon (can have holes)
+
+```js
+{
+  "type": "PolygonProfile",
+  "polygon": [
+      [ [100.0, 0.0], [101.0, 0.0], [101.0, 1.0], [100.0, 1.0], [100.0, 0.0] ]
+      ],
+  "z": [0,-10,-20],
+  "t": "2008-01-01T04:00:00Z"
+}
+```
+
+#### 3.1.9. PolygonSeries
+
+```js
+{
+  "type": "PolygonSeries",
+  "polygon": [
+      [ [100.0, 0.0], [101.0, 0.0], [101.0, 1.0], [100.0, 1.0], [100.0, 0.0] ]
+      ],
+  "z": 2,
+  "t": ["2008-01-01T04:00:00Z","2008-01-01T05:00:00Z"]
+}
+```
+
+#### 3.1.10. PolygonProfileSeries
+
+```js
+{
+  "type": "PolygonProfileSeries",
+  "polygon": [
+      [ [100.0, 0.0], [101.0, 0.0], [101.0, 1.0], [100.0, 1.0], [100.0, 0.0] ]
+      ],
+  "z": [0,-10,-20],
+  "t": ["2008-01-01T04:00:00Z","2008-01-01T05:00:00Z"]
+}
+```
 
 ### 3.2. Range Objects
 
