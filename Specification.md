@@ -127,7 +127,7 @@ A domain object defines a coordinate space and the order of the enumeration of a
 - A domain object must have a member with the name `"type"`.
 - The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
 - The domain object members named `"x"`, `"y"`, and `"z"` refer to spatial coordinates and shall in that order refer to easting, northing, altitude for coordinates in a projected coordinate reference system (CRS), or longitude, latitude, altitude for coordinates in a geographic CRS.
-- The domain object member named "t" shall refer to temporal coordinates.
+- The domain object member named `"t"` shall refer to temporal coordinates.
 - The domain object members named `"x"`, `"y"`, `"z"`, `"t"` are called coordinate members. Each coordinate member has as value either a number, string, or an array of numbers or strings. The values of an array must be of a single type, either number or string. Interpretation of coordinate members is determined by the type of domain.
 - Additional members of a domain object are determined by the type of domain.
 - If not defined, the default spatial CRS is used.
@@ -190,7 +190,7 @@ When a domain or range is referenced by a URL, then the client should, whenever 
 
 ## 8. Media Type, File Extensions, and Encodings
 
-The CoverageJSON media type shall be `application/vnd.coverage+json` when encoded in JSON, and `application/vnd.coverage+cbor` when encoded in CBOR.
+The CoverageJSON media type shall be `application/prs.coverage+json` when encoded in JSON, and `application/prs.coverage+cbor` when encoded in CBOR.
 
 The file extension for JSON shall be `covjson`, and for CBOR `covcbor`.
 
