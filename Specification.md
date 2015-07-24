@@ -242,6 +242,33 @@ sequence element order is xyz
 }
 ```
 
+z is optional:
+
+```js
+{
+  "type": "MultiPointSeries",
+  "sequence": [
+    [1, 20],
+    [2, 22]
+   ],
+  "t": ["2008-01-01T04:00:00Z","2008-01-01T05:00:00Z"]
+}
+```
+
+z can be defined separately if single value:
+
+```js
+{
+  "type": "MultiPointSeries",
+  "sequence": [
+    [1, 20],
+    [2, 22]
+   ],
+  "z": 5,
+  "t": ["2008-01-01T04:00:00Z","2008-01-01T05:00:00Z"]
+}
+```
+
 #### 3.1.7. Polygon
 
 polygon = xy geojson polygon (can have holes)
