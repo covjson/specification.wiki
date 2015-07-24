@@ -177,6 +177,8 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.5. Trajectory
 
+sequence element order is txyz with z optional
+
 ```js
 {
   "type": "Trajectory",
@@ -200,6 +202,8 @@ z is optional:
 
 #### 3.1.6. Section
 
+sequence element order is txy
+
 ```js
 {
   "type": "Section",
@@ -213,7 +217,7 @@ z is optional:
 
 #### 3.1.7. Polygon
 
-polygon = geojson polygon (can have holes)
+polygon = xy geojson polygon (can have holes)
 
 ```js
 {
@@ -226,11 +230,11 @@ polygon = geojson polygon (can have holes)
 }
 ```
 
-the whole polygon is the smallest unit in terms of measurements
+the whole polygon is the smallest unit in terms of range values
 
 #### 3.1.8. PolygonProfile
 
-polygon = geojson polygon (can have holes)
+polygon = xy geojson polygon (can have holes)
 
 ```js
 {
@@ -245,6 +249,8 @@ polygon = geojson polygon (can have holes)
 
 #### 3.1.9. PolygonSeries
 
+polygon = xy geojson polygon (can have holes)
+
 ```js
 {
   "type": "PolygonSeries",
@@ -257,6 +263,8 @@ polygon = geojson polygon (can have holes)
 ```
 
 #### 3.1.10. PolygonProfileSeries
+
+polygon = xy geojson polygon (can have holes)
 
 ```js
 {
