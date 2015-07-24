@@ -95,16 +95,7 @@ Example:
 }
 ```
 
-## 3. Range set objects
-
-A range set object has one or more mappings where each mapping associates a parameter ID with a range object.
-
-- A range set object must have a member with the name `"type"` and the value `"RangeSet"`.
-- Any member of a range set object except `"type"` has as name a parameter ID and as value either a range object or a URL.
-
-TODO references range objects, should be a CoverageJSON as well?
-
-## 4. CoverageJSON Objects
+## 3. CoverageJSON Objects
 
 CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a domain, range, coverage, or collection of coverages.
 
@@ -113,7 +104,7 @@ CoverageJSON always consists of a single object. This object (referred to as the
 - The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`, `"Coverage"`, `"CoverageCollection"`. The case of the type member values must be as shown here.
 
 
-### 4.1. Domain Objects
+### 3.1. Domain Objects
 
 A domain object defines a coordinate space and the order of the enumeration of all coordinates in that space.
 
@@ -131,21 +122,21 @@ A domain object defines a coordinate space and the order of the enumeration of a
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
 
-#### 4.1.1. Grid
+#### 3.1.1. Grid
 
 - A Grid domain object must have the members `"x"` and `"y"` where the value of each is an array.
 - A Grid domain object may have the member `"z"` where the value is an array.
 - A Grid domain object may have the member `"t"` where the value is an array.
 
-#### 4.1.2. Profile
+#### 3.1.2. Profile
 
-#### 4.1.3. Trajectory
+#### 3.1.3. Trajectory
 
-#### 4.1.4. PointSeries
+#### 3.1.4. PointSeries
 
-#### 4.1.5. Polygon
+#### 3.1.5. Polygon
 
-### 4.2. Range Objects
+### 3.2. Range Objects
 
 Range objects represent measured values of a coverage.
 
@@ -157,7 +148,7 @@ Range objects represent measured values of a coverage.
 
 TODO rethink offset/factor/missing, data types, int vs float, ...
 
-### 4.3. Coverage Objects
+### 3.3. Coverage Objects
 
 A CoverageJSON object with the type `"Coverage"` is a coverage object.
 
@@ -165,16 +156,16 @@ A CoverageJSON object with the type `"Coverage"` is a coverage object.
 - A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
 - A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 - A coverage object must have a `"parameters"` member if the coverage object is not part of a coverage collection or if the coverage collection does not have a `"parameters"` member.
-- A coverage object must have a member with the name `"ranges"` where the value is a range set object.
+- A coverage object must have a member with the name `"ranges"` where the value is a range set object. A range set object must have a member with the name `"type"` and the value `"RangeSet"`. Any member of a range set object except `"type"` has as name a parameter ID and as value either a range object or a URL.
 
-### 4.4. Coverage Collection Objects
+### 3.4. Coverage Collection Objects
 
 A CoverageJSON object with the type `"CoverageCollection"` is a coverage collection object.
 
 - A coverage collection object must have a member with the name `"coverages"`. The value corresponding to `"coverages"` is an array. Each element in the array is a coverage object as defined above.
 - A coverage collection object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 
-## 5. Linked Data Context
+## 4. Linked Data Context
 
 A linked data context in terms of JSON-LD should be established by including a `"@context"` element in the root of a CoverageJSON object with the recommended value `"http://.../contexts/coveragejson.jsonld"` which uses common vocabularies like RDF Schema, DCMI Metadata Terms, and W3C Time.
 
@@ -182,11 +173,11 @@ All identifiers referred to in a CoverageJSON object should be URIs from establi
 
 TODO expand
 
-## 6. Resolving domain and range URLs
+## 5. Resolving domain and range URLs
 
 When a domain or range is referenced by a URL, then the client should, whenever is appropriate, load the data at the given URL and replace the URL with the loaded object. When sending HTTP requests, the `Accept` header should be set appropriately to the supported CoverageJSON media types.
 
-## 7. Media Type, File Extensions, and Encodings
+## 6. Media Type, File Extensions, and Encodings
 
 The CoverageJSON media type shall be `application/prs.coverage+json` when encoded in JSON, and `application/prs.coverage+cbor` when encoded in CBOR.
 
