@@ -106,9 +106,8 @@ CoverageJSON always consists of a single object. This object (referred to as the
 
 ### 3.1. Domain Objects
 
-A domain object defines a coordinate space and the order of the enumeration of all coordinates in that space.
+A domain object is a CoverageJSON object which defines a coordinate space and the order of the enumeration of all coordinates in that space.
 
-- A domain object must have a member with the name `"type"`.
 - The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
 - The domain object members named `"x"`, `"y"`, and `"z"`, if existing, shall refer to spatial coordinates.
 - The domain object member named `"t"`, if existing, shall refer to temporal coordinates.
@@ -138,7 +137,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 ### 3.2. Range Objects
 
-Range objects represent measured values of a coverage.
+A CoverageJSON object with the type `"Range"` is a range object.
 
 - A range object must have a member with the name `"type"` and the value `"Range"`.
 - A range object must have a member with the name `"values"` where the value is an array of numbers and nulls.
