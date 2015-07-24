@@ -101,7 +101,7 @@ CoverageJSON always consists of a single object. This object (referred to as the
 
 - The CoverageJSON object may have any number of members (name/value pairs).
 - The CoverageJSON object must have a member with the name `"type"`. This member's value is a string that determines the type of the CoverageJSON object.
-- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`, `"Coverage"`, `"CoverageCollection"`. The case of the type member values must be as shown here.
+- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, `"Polygon"`, `"Coverage"`, or `"CoverageCollection"`. The case of the type member values must be as shown here.
 
 
 ### 3.1. Domain Objects
