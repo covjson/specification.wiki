@@ -67,35 +67,8 @@ TODO
 - levels of measurement, categories etc.
 - define profiles (stand-alone, with URLs)
 
-## 2. Domain Objects
 
-A domain object defines a coordinate space and the order of the enumeration of all coordinates in that space.
-
-- A domain object must have a member with the name `"type"`.
-- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
-- The domain object members named `"x"`, `"y"`, and `"z"` refer to spatial coordinates and shall in that order refer to easting, northing, altitude for coordinates in a projected coordinate reference system (CRS), or longitude, latitude, altitude for coordinates in a geographic CRS.
-- The domain object member named "t" shall refer to temporal coordinates.
-- Additional members of a domain object are determined by the type of domain.
-- If not defined, the default spatial CRS is used.
-- If not defined, the default temporal CRS is used.
-- The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with longitude and latitude units of decimal degrees and altitude units of metres.
-- The default temporal CRS is coordinated universal time (UTC) with times in `YYYY-MM-DDTHH:mm:ss[.sss]Z`, `YYYY-MM-DDTHH:mm:ss[.sss]+-HH:mm` or  `YYYY-MM-DD` string formats (subsets of ISO 8601).
-
-TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
-
-### 2.1. Grid
-
-- A Grid domain object must have the two members named "x" and "y"
-
-### 2.2. Profile
-
-### 2.3. Trajectory
-
-### 2.4. PointSeries
-
-### 2.5. Polygon
-
-## 3. Parameter Objects
+## 2. Parameter Objects
 
 Parameter objects represent metadata about the values of the coverage in terms of the observed property (like water temperature), the units, and others.
 
@@ -123,7 +96,59 @@ Example:
 }
 ```
 
-## 4. Range Objects
+## 3. Range set objects
+
+A range set object has one or more mappings where each mapping associates a parameter ID with a range object.
+
+- A range set object must have a member with the name `"type"` and the value `"RangeSet"`.
+- Any member of a range set object except `"type"` has as name a parameter ID and as value either a range object or a URL.
+
+TODO references range objects, should be a CoverageJSON as well?
+
+## 4. Coverage Objects
+
+- A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
+- A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
+- A coverage object must have a member with the name `"ranges"` where the value is a range set object.
+
+## 5. CoverageJSON Objects
+
+CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a feature, or collection of features.
+
+- The CoverageJSON object may have any number of members (name/value pairs).
+- The CoverageJSON object must have a member with the name `"type"`. This member's value is a string that determines the type of the CoverageJSON object.
+- The value of the type member must be `"Feature"` or `"FeatureCollection"`. The case of the type member values must be as shown here.
+
+
+### 5.1. Domain Objects
+
+A domain object defines a coordinate space and the order of the enumeration of all coordinates in that space.
+
+- A domain object must have a member with the name `"type"`.
+- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
+- The domain object members named `"x"`, `"y"`, and `"z"` refer to spatial coordinates and shall in that order refer to easting, northing, altitude for coordinates in a projected coordinate reference system (CRS), or longitude, latitude, altitude for coordinates in a geographic CRS.
+- The domain object member named "t" shall refer to temporal coordinates.
+- Additional members of a domain object are determined by the type of domain.
+- If not defined, the default spatial CRS is used.
+- If not defined, the default temporal CRS is used.
+- The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with longitude and latitude units of decimal degrees and altitude units of metres.
+- The default temporal CRS is coordinated universal time (UTC) with times in `YYYY-MM-DDTHH:mm:ss[.sss]Z`, `YYYY-MM-DDTHH:mm:ss[.sss]+-HH:mm` or  `YYYY-MM-DD` string formats (subsets of ISO 8601).
+
+TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
+
+### 5.1.1. Grid
+
+- A Grid domain object must have the two members named "x" and "y"
+
+### 5.1.2. Profile
+
+### 5.1.3. Trajectory
+
+### 5.1.4. PointSeries
+
+### 5.1.5. Polygon
+
+## 5.2. Range Objects
 
 Range objects represent measured values of a coverage.
 
@@ -135,28 +160,7 @@ Range objects represent measured values of a coverage.
 
 TODO rethink offset/factor/missing, data types, int vs float, ...
 
-## 5. Range set objects
-
-A range set object has one or more mappings where each mapping associates a parameter ID with a range object.
-
-- A range set object must have a member with the name `"type"` and the value `"RangeSet"`.
-- Any member of a range set object except `"type"` has as name a parameter ID and as value either a range object or a URL.
-
-## 5. Coverage Objects
-
-- A coverage object must have a member with the name `"domain"` where the value is either a domain object or a URL.
-- A coverage object may have a member with the name `"parameters"` where the value is a list of parameter objects.
-- A coverage object must have a member with the name `"ranges"` where the value is a range set object.
-
-## 6. CoverageJSON Objects
-
-CoverageJSON always consists of a single object. This object (referred to as the CoverageJSON object below) represents a feature, or collection of features.
-
-- The CoverageJSON object may have any number of members (name/value pairs).
-- The CoverageJSON object must have a member with the name `"type"`. This member's value is a string that determines the type of the CoverageJSON object.
-- The value of the type member must be `"Feature"` or `"FeatureCollection"`. The case of the type member values must be as shown here.
-
-### 6.1. Feature Objects
+### 5.3. Feature Objects
 
 A CoverageJSON object with the type `"Feature"` is a feature object.
 
@@ -164,14 +168,14 @@ A CoverageJSON object with the type `"Feature"` is a feature object.
 - If a feature has a commonly used identifier, that identifier should be included as a member of the feature object with the name `"id"`.
 - A feature object must have the `"parameters"` member in its `"coverage"` object if the feature object is not part of a feature collection or if the feature collection does not have a `"parameters"` member.
 
-### 6.2. Feature Collection Objects
+### 5.4. Feature Collection Objects
 
 A CoverageJSON object with the type `"FeatureCollection"` is a feature collection object.
 
 - A feature collection object must have a member with the name `"features"`. The value corresponding to `"features"` is an array. Each element in the array is a feature object as defined above.
 - A feature collection object may have a member with the name `"parameters"` where the value is a list of parameter objects.
 
-## 7. Semantic Context
+## 6. Semantic Context
 
 A semantic context in terms of JSON-LD should be established by including a `"@context"` element in the root of a CoverageJSON object with the recommended value `"http://.../contexts/coveragejson.jsonld"` which uses common vocabularies like RDF Schema, DCMI Metadata Terms, and W3C Time.
 
@@ -179,11 +183,11 @@ All identifiers referred to in a CoverageJSON object should be URIs from establi
 
 TODO expand
 
-## 8. Resolving domain and range URLs
+## 7. Resolving domain and range URLs
 
 When a domain or range is referenced by a URL, then the client should, whenever is appropriate, load the data at the given URL and replace the URL with the loaded object. When sending HTTP requests, the `Accept` header should be set appropriately to the supported CoverageJSON media types.
 
-## 9. Media Type, File Extensions, and Encodings
+## 8. Media Type, File Extensions, and Encodings
 
 The CoverageJSON media type shall be `application/vnd.coverage+json` when encoded in JSON, and `application/vnd.coverage+cbor` when encoded in CBOR.
 
