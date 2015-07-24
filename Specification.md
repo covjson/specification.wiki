@@ -62,6 +62,7 @@ TODO
 
 ## TODO
 
+- domain coordinate bounds
 - check qudt:quantity
 - levels of measurement, categories etc.
 - define profiles (stand-alone, with URLs)
