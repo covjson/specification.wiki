@@ -200,6 +200,18 @@ z is optional:
 }
 ```
 
+z can be defined separately if single value:
+```js
+{
+  "type": "Trajectory",
+  "sequence": [
+    ["2008-01-01T04:00:00Z", 1, 20],
+    ["2008-01-01T04:30:00Z", 2, 22]
+   ],
+  "z": 5
+}
+```
+
 #### 3.1.6. Section
 
 sequence element order is txy
