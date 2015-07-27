@@ -108,7 +108,7 @@ CoverageJSON always consists of a single object. This object (referred to as the
 
 A domain object is a CoverageJSON object which defines a coordinate space and the order of the enumeration of all coordinates in that space.
 
-- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`.
+- The value of the type member must be one of: `"Grid"`, `"Profile"`, `"Trajectory"`, `"PointSeries"`, and `"Polygon"`. (**TODO** add more types)
 - The domain object members named `"x"`, `"y"`, and `"z"`, if existing, shall refer to spatial coordinates.
 - The domain object member named `"t"`, if existing, shall refer to temporal coordinates.
 - Additional members of a domain object are determined by the type of domain.
@@ -120,9 +120,33 @@ A domain object is a CoverageJSON object which defines a coordinate space and th
 - The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with `"x"` longitude, `"y"` latitude, `"z"` altitude above the WGS84 reference ellipsoid, longitude and latitude units of decimal degrees and altitude units of metres, and all values being numbers.
 - The default temporal CRS is coordinated universal time (UTC) with times in `YYYY-MM-DDTHH:mm:ss[.sss]Z`, `YYYY-MM-DDTHH:mm:ss[.sss]+-HH:mm` or  `YYYY-MM-DD` string formats (subsets of ISO 8601).
 - A coordinate space is defined by a tuple `(C1, ..., Cn)` where each of `C1` to `Cn` is a set of coordinates. The number of elements in a coordinate space are `|C1| * ... * |Cn|`. An element in the space can be formally referenced by either a coordinate tuple `(c1,...,cn)` where each of `c1` to `cn` is a coordinate, or by a unique number assigned to that tuple. A coordinate space assigns a unique number to `(c1,...,cn)` by assuming an `n`-dimensional array of shape `(|C1|,...,|Cn|)` in row-major order.
-- Each domain type must define its coordinate space in terms of a tuple `(C1, ..., Cn)` where each of `C1` to `Cn` is a set of coordinates. (**TODO** how does that fit with `sequence`?)
+- Each domain type must define its coordinate space in terms of a tuple `(C1, ..., Cn)` where each of `C1` to `Cn` is a set of coordinates.
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
+
+Overview:
+
+Domain               | x | y | z | t | sequence | polygon
+---------------------|---|---|---|---|----------|--------
+Grid                 |[M]|[M]|[O]|[O] 
+Profile              | M | M |[M]| O
+PointSeries          | M | M | M |[M]
+Trajectory           |   |   | O |   | [M]
+Section              |   |   |[M]|   | [M]
+MultiPointSeries     |   |   | O |[M]| [M]
+Polygon              |   |   | O | O |          | M
+PolygonSeries        |   |   | O |[M]|          | M
+PolygonProfileSeries |   |   |[M]|[M]|          | M
+
+
+M = Mandatory, single coordinate
+
+O = Optional, single coordinate
+
+[M] = Mandatory, array of coordinates
+
+[O] = Optional, array of coordinates
+
 
 #### 3.1.1. Grid
 
@@ -201,6 +225,8 @@ Example:
 - A Trajectory domain object must have the member `"sequence"` where the value is an array and each element is an array `[t,x,y,z]` or `[t,x,y]` where each of `t`, `x`, `y`, and `z` is a coordinate value.
 - A Trajectory domain object may have the member `"z"` if the `"sequence"` member does not include a z-component. The value of `"z"` is a coordinate value.
 - The coordinate space of a Trajectory domain object is defined by `(sequence)`, or `([z],sequence)`, depending on whether `"z"` is defined.
+
+**TODO** if t is not optional here, why should it be optional for others?
 
 Example:
 ```js
