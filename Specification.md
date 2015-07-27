@@ -135,6 +135,7 @@ Trajectory           |   |   | O |   | \[M\] (txy[z])
 Section              |   |   |[M]|   | \[M\] (txy)
 MultiPointSeries     |   |   | O |[M]| \[M\] (xy[z])
 Polygon              |   |   | O | O |          | M
+PolygonProfile       |   |   |[M]| O |          | M
 PolygonSeries        |   |   | O |[M]|          | M
 PolygonProfileSeries |   |   |[M]|[M]|          | M
 
