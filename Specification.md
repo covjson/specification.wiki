@@ -196,8 +196,11 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 sequence element order is txyz with z optional
 
+- A Trajectory domain object must have the member `"sequence"` where the value is an array and each element is an array `[t,x,y,z]` or `[t,x,y]` where each of t, x, y, and z is a coordinate value.
+- A Trajectory domain object may have the member `"z"` if the `"sequence"` member does not include a z-component. The value of `"z"` is a coordinate value.
 - The coordinate space of a Trajectory domain object is defined by `(sequence)`, or `([z],sequence)`, depending on whether `"z"` is defined.
 
+Example:
 ```js
 {
   "type": "Trajectory",
@@ -208,7 +211,7 @@ sequence element order is txyz with z optional
 }
 ```
 
-z is optional:
+Example without z:
 ```js
 {
   "type": "Trajectory",
@@ -219,7 +222,7 @@ z is optional:
 }
 ```
 
-z can be defined separately if single value:
+Example with z defined separately as constant value:
 ```js
 {
   "type": "Trajectory",
