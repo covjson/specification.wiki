@@ -55,7 +55,7 @@ TODO
 
 ### 1.2. Definitions
 
-- JavaScript Object Notation (JSON), and the terms object, name, value, array, and number, are defined in [IETF RFC 4627](http://www.ietf.org/rfc/rfc4627.txt).
+- JavaScript Object Notation (JSON), and the terms object, name, value, array, string, and number, are defined in [IETF RFC 4627](http://www.ietf.org/rfc/rfc4627.txt).
 - JSON-LD is defined in [http://www.w3.org/TR/json-ld/](http://www.w3.org/TR/json-ld/).
 - Concise Binary Object Representation (CBOR) is defined in [IETF RFC 7049](http://tools.ietf.org/rfc/rfc7049.txt).
 - The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [IETF RFC 2119](http://www.ietf.org/rfc/rfc2119.txt).
@@ -112,21 +112,24 @@ A domain object is a CoverageJSON object which defines a coordinate space and th
 - The domain object members named `"x"`, `"y"`, and `"z"`, if existing, shall refer to spatial coordinates.
 - The domain object member named `"t"`, if existing, shall refer to temporal coordinates.
 - Additional members of a domain object are determined by the type of domain.
-- A spatial CRS applies to the members `"x"`, `"y"`, and `"z"` in that axis order.
-- A temporal CRS applies to the member `"t"`.
+- A spatial CRS applies to the members `"x"`, `"y"`, and `"z"` in that axis order and defines the reference system, units, and value type. (**TODO** is this correct?)
+- A temporal CRS applies to the member `"t"` and defines the reference system, units, and value type. (**TODO** is this correct?)
+- In the context of `"x"`, `"y"`, `"z"`, `"t", *coordinate value* refers to a value that has the corresponding CRS value type.
 - If not defined, the default spatial CRS is used.
 - If not defined, the default temporal CRS is used.
 - The default spatial CRS is the geographic CRS CRS84 (http://www.opengis.net/def/crs/OGC/1.3/CRS84), with `"x"` longitude, `"y"` latitude, `"z"` altitude above the WGS84 reference ellipsoid, longitude and latitude units of decimal degrees and altitude units of metres, and all values being numbers.
 - The default temporal CRS is coordinated universal time (UTC) with times in `YYYY-MM-DDTHH:mm:ss[.sss]Z`, `YYYY-MM-DDTHH:mm:ss[.sss]+-HH:mm` or  `YYYY-MM-DD` string formats (subsets of ISO 8601).
+- A coordinate space is defined by a tuple `(C1, ..., Cn)` where each of C1 to Cn is a set of coordinates. The number of elements in a coordinate space are |C1|*...*|Cn|. An element in the space can be formally referenced by either a coordinate tuple (c1,...,cn) where each of c1 to cn is a coordinate, or by a unique number assigned to that tuple. A coordinate space assigns a unique number to (c1,...,cn) by assuming an n-dimensional array of shape (|C1|,...,|Cn|) in row-major order.
+- Each domain type must define its coordinate space in terms of a tuple (C1, ..., Cn) where each of C1 to Cn is a set of coordinates.
 
 TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertical CRS = ??? or we create a 3D version of CRS84, in analogy to [EPSG:4979](http://www.epsg-registry.org/report.htm?type=selection&entity=urn:ogc:def:crs:EPSG::4979&reportDetail=long&title=WGS%2084&style=urn:uuid:report-style:default-with-code&style_name=OGP%20Default%20With%20Code). Check http://www.ogcnetwork.net/node/491 on how to create such a CRS with an axes swapping conversion
 
 #### 3.1.1. Grid
 
-- A Grid domain object must have the members `"x"` and `"y"` where the value of each is an array.
-- A Grid domain object may have the member `"z"` where the value is an array.
-- A Grid domain object may have the member `"t"` where the value is an array.
-- The coordinate order of a Grid domain object corresponds to a multidimensional array in row-major order with shape (T,Z,Y,X) where T,Z,Y,X are the lengths of the t,z,y,x arrays.
+- A Grid domain object must have the members `"x"` and `"y"` where the value of each is a non-empty array of coordinate values.
+- A Grid domain object may have the member `"z"` where the value is a non-empty array of coordinate values.
+- A Grid domain object may have the member `"t"` where the value is a non-empty array of coordinate values.
+- The coordinate space of a Grid domain object is defined by (t,z,y,x), or (t,y,x), or (z,y,x), or (y,x), depending on which members are defined.
 
 ```js
 {
@@ -140,7 +143,10 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.2. Profile
 
-- The coordinate order of a Profile domain object corresponds to a multidimensional array in row-major order with shape (T,Z,Y,X) where Z is the length of the z array and T,Y,X are 1.
+- A Profile domain object must have the members `"x"` and `"y"` where each has a coordinate value.
+- A Profile domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
+- A Profile domain object may have the member `"t"` where the value is a coordinate value.
+- The coordinate space of a Profile domain object is defined by ([t],z,[y],[x]), or (z,[y],[x]), depending on whether `"t"` is defined.
 
 ```js
 {
@@ -154,7 +160,10 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.3. PointSeries
 
-- The coordinate order of a PointSeries domain object corresponds to a multidimensional array in row-major order with shape (T,Z,Y,X) where T is the length of the t array and Z,Y,X are 1.
+- A PointSeries domain object must have the members `"x"` and `"y"` where each has a coordinate value.
+- A PointSeries domain object may have the member `"z"` where the value is a coordinate value.
+- A PointSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
+- The coordinate space of a PointSeries domain object is defined by (t,[z],[y],[x]), or (t,[y],[x]), depending on whether `"z"` is defined.
 
 ```js
 {
@@ -168,7 +177,10 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.4. Point
 
-- There is exactly one coordinate in a Point domain object.
+- A Point domain object must have the members `"x"` and `"y"` where each has a coordinate value.
+- A Point domain object may have the member `"z"` where the value is a coordinate value.
+- A Point domain object may have the member `"t"` where the value is a coordinate value.
+- The coordinate space of a Point domain object is defined by ([t],[z],[y],[x]), or ([t],[y],[x]), or ([z],[y],[x]), or ([y],[x]), depending on which members are defined.
 
 ```js
 {
@@ -183,8 +195,6 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 #### 3.1.5. Trajectory
 
 sequence element order is txyz with z optional
-
-- The coordinate order of a Trajectory domain object corresponds to the order of the `"sequence"` array.
 
 ```js
 {
@@ -223,7 +233,6 @@ z can be defined separately if single value:
 
 sequence element order is txy
 
-- The coordinate order of a Section domain object corresponds to a multidimensional array in row-major order with shape (Z,S) where Z is the length of the `"z"` array and S is the length of the `"sequence"` array.
 
 ```js
 {
@@ -239,8 +248,6 @@ sequence element order is txy
 #### 3.1.3. MultiPointSeries
 
 sequence element order is xyz
-
-- The coordinate order of a MultiPointSeries domain object corresponds to a multidimensional array in row-major order with shape (T,S) where T is the length of the `"t"` array and S is the length of the `"sequence"` array.
 
 ```js
 {
@@ -284,10 +291,6 @@ z can be defined separately if single value:
 
 polygon = xy geojson polygon (can have holes)
 
-- There is exactly one coordinate in a Polygon domain object.
-
-TODO sounds strange, maybe have a different term for domain space coordinates...
-
 ```js
 {
   "type": "Polygon",
@@ -305,8 +308,6 @@ the whole polygon is the smallest unit in terms of range values
 
 polygon = xy geojson polygon (can have holes)
 
-- The coordinate order of a PolygonProfile domain object corresponds to a multidimensional array in row-major order with shape (T,Z) where Z is the length of the `"z"` array and T is 1.
-
 ```js
 {
   "type": "PolygonProfile",
@@ -322,8 +323,6 @@ polygon = xy geojson polygon (can have holes)
 
 polygon = xy geojson polygon (can have holes)
 
-- The coordinate order of a PolygonSeries domain object corresponds to a multidimensional array in row-major order with shape (T,Z) where T is the length of the `"t"` array and Z is 1.
-
 ```js
 {
   "type": "PolygonSeries",
@@ -338,8 +337,6 @@ polygon = xy geojson polygon (can have holes)
 #### 3.1.10. PolygonProfileSeries
 
 polygon = xy geojson polygon (can have holes)
-
-- The coordinate order of a PolygonProfileSeries domain object corresponds to a multidimensional array in row-major order with shape (T,Z) where T,Z are the lengths of the `"t"` and `"z"` arrays.
 
 ```js
 {
