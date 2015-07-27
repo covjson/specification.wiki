@@ -126,6 +126,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Grid domain object must have the members `"x"` and `"y"` where the value of each is an array.
 - A Grid domain object may have the member `"z"` where the value is an array.
 - A Grid domain object may have the member `"t"` where the value is an array.
+- The coordinate order of a Grid domain object corresponds to a multidimensional array in row-major order with shape (T,Z,Y,X) where T,Z,Y,X are the lengths of the t,z,y,x arrays.
 
 ```js
 {
@@ -139,6 +140,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.2. Profile
 
+- The coordinate order of a Profile domain object corresponds to a multidimensional array in row-major order with shape (T,Z,Y,X) where Z is the length of the z array and T,Y,X are 1.
 
 ```js
 {
@@ -152,6 +154,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.3. PointSeries
 
+- The coordinate order of a PointSeries domain object corresponds to a multidimensional array in row-major order with shape (T,Z,Y,X) where T is the length of the t array and Z,Y,X are 1.
 
 ```js
 {
@@ -165,6 +168,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.4. Point
 
+- There is exactly one coordinate in a Point domain object.
 
 ```js
 {
@@ -179,6 +183,8 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 #### 3.1.5. Trajectory
 
 sequence element order is txyz with z optional
+
+- The coordinate order of a Trajectory domain object corresponds to the order of the `"sequence"` array.
 
 ```js
 {
@@ -217,6 +223,8 @@ z can be defined separately if single value:
 
 sequence element order is txy
 
+- The coordinate order of a Section domain object corresponds to a multidimensional array in row-major order with shape (Z,S) where Z is the length of the `"z"` array and S is the length of the `"sequence"` array.
+
 ```js
 {
   "type": "Section",
@@ -231,6 +239,8 @@ sequence element order is txy
 #### 3.1.3. MultiPointSeries
 
 sequence element order is xyz
+
+- The coordinate order of a MultiPointSeries domain object corresponds to a multidimensional array in row-major order with shape (T,S) where T is the length of the `"t"` array and S is the length of the `"sequence"` array.
 
 ```js
 {
@@ -274,6 +284,10 @@ z can be defined separately if single value:
 
 polygon = xy geojson polygon (can have holes)
 
+- There is exactly one coordinate in a Polygon domain object.
+
+TODO sounds strange, maybe have a different term for domain space coordinates...
+
 ```js
 {
   "type": "Polygon",
@@ -291,6 +305,8 @@ the whole polygon is the smallest unit in terms of range values
 
 polygon = xy geojson polygon (can have holes)
 
+- The coordinate order of a PolygonProfile domain object corresponds to a multidimensional array in row-major order with shape (T,Z) where Z is the length of the `"z"` array and T is 1.
+
 ```js
 {
   "type": "PolygonProfile",
@@ -306,6 +322,8 @@ polygon = xy geojson polygon (can have holes)
 
 polygon = xy geojson polygon (can have holes)
 
+- The coordinate order of a PolygonSeries domain object corresponds to a multidimensional array in row-major order with shape (T,Z) where T is the length of the `"t"` array and Z is 1.
+
 ```js
 {
   "type": "PolygonSeries",
@@ -320,6 +338,8 @@ polygon = xy geojson polygon (can have holes)
 #### 3.1.10. PolygonProfileSeries
 
 polygon = xy geojson polygon (can have holes)
+
+- The coordinate order of a PolygonProfileSeries domain object corresponds to a multidimensional array in row-major order with shape (T,Z) where T,Z are the lengths of the `"t"` and `"z"` arrays.
 
 ```js
 {
