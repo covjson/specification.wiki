@@ -63,10 +63,10 @@ TODO
 ## TODO
 
 - domain coordinate bounds
+- domain CRS
 - check qudt:quantity
 - levels of measurement, categories etc.
 - define profiles (stand-alone, with URLs)
-
 
 ## 2. Parameter Objects
 
