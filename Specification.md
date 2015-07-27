@@ -371,8 +371,8 @@ Example:
 
 - A PolygonSeries domain object must have the member `"polygon"` where the value is a Polygon.
 - A PolygonSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
-- A PolygonProfile domain object may have the member `"z"` where the value is a coordinate value.
-- The coordinate space of a PolygonProfile domain object is defined by `[t,[z],[polygon]]` or `[t,[polygon]]` depending on whether `"z"` is defined.
+- A PolygonSeries domain object may have the member `"z"` where the value is a coordinate value.
+- The coordinate space of a PolygonSeries domain object is defined by `[t,[z],[polygon]]` or `[t,[polygon]]` depending on whether `"z"` is defined.
 
 Example:
 ```js
@@ -390,7 +390,7 @@ Example:
 
 - A PolygonProfileSeries domain object must have the member `"polygon"` where the value is a Polygon.
 - A PolygonProfileSeries domain object must have the members `"t"` and `"z"` where the value of each is a non-empty array of coordinate values.
-- The coordinate space of a PolygonProfile domain object is defined by `[t,z,[polygon]]`.
+- The coordinate space of a PolygonProfileSeries domain object is defined by `[t,z,[polygon]]`.
 
 Example:
 ```js
