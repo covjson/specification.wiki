@@ -129,7 +129,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Grid domain object must have the members `"x"` and `"y"` where the value of each is a non-empty array of coordinate values.
 - A Grid domain object may have the member `"z"` where the value is a non-empty array of coordinate values.
 - A Grid domain object may have the member `"t"` where the value is a non-empty array of coordinate values.
-- The coordinate space of a Grid domain object is defined by (t,z,y,x), or (t,y,x), or (z,y,x), or (y,x), depending on which members are defined.
+- The coordinate space of a Grid domain object is defined by `(t,z,y,x)`, or `(t,y,x)`, or `(z,y,x)`, or `(y,x)`, depending on which members are defined.
 
 ```js
 {
@@ -146,7 +146,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Profile domain object must have the members `"x"` and `"y"` where each has a coordinate value.
 - A Profile domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
 - A Profile domain object may have the member `"t"` where the value is a coordinate value.
-- The coordinate space of a Profile domain object is defined by ([t],z,[y],[x]), or (z,[y],[x]), depending on whether `"t"` is defined.
+- The coordinate space of a Profile domain object is defined by `([t],z,[y],[x])`, or `(z,[y],[x])`, depending on whether `"t"` is defined.
 
 ```js
 {
@@ -163,7 +163,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A PointSeries domain object must have the members `"x"` and `"y"` where each has a coordinate value.
 - A PointSeries domain object may have the member `"z"` where the value is a coordinate value.
 - A PointSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
-- The coordinate space of a PointSeries domain object is defined by (t,[z],[y],[x]), or (t,[y],[x]), depending on whether `"z"` is defined.
+- The coordinate space of a PointSeries domain object is defined by `(t,[z],[y],[x])`, or `(t,[y],[x])`, depending on whether `"z"` is defined.
 
 ```js
 {
@@ -180,7 +180,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Point domain object must have the members `"x"` and `"y"` where each has a coordinate value.
 - A Point domain object may have the member `"z"` where the value is a coordinate value.
 - A Point domain object may have the member `"t"` where the value is a coordinate value.
-- The coordinate space of a Point domain object is defined by ([t],[z],[y],[x]), or ([t],[y],[x]), or ([z],[y],[x]), or ([y],[x]), depending on which members are defined.
+- The coordinate space of a Point domain object is defined by `([t],[z],[y],[x])`, or `([t],[y],[x])`, or `([z],[y],[x])`, or `([y],[x])`, depending on which members are defined.
 
 ```js
 {
@@ -195,6 +195,8 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 #### 3.1.5. Trajectory
 
 sequence element order is txyz with z optional
+
+- The coordinate space of a Trajectory domain object is defined by `(sequence)`, or `([z],sequence)`, depending on whether `"z"` is defined.
 
 ```js
 {
@@ -233,6 +235,7 @@ z can be defined separately if single value:
 
 sequence element order is txy
 
+- The coordinate space of a Section domain object is defined by `(z,sequence)`.
 
 ```js
 {
@@ -248,6 +251,8 @@ sequence element order is txy
 #### 3.1.3. MultiPointSeries
 
 sequence element order is xyz
+
+- The coordinate space of a MultiPointSeries domain object is defined by `(t,sequence)` or `(t,[z],sequence)`, depending on whether `"z"` is defined.
 
 ```js
 {
@@ -291,6 +296,9 @@ z can be defined separately if single value:
 
 polygon = xy geojson polygon (can have holes)
 
+- The coordinate space of a Polygon domain object is defined by `([t],[z],[polygon])`, `([t],[polygon])`, `([z],[polygon])`, or `([polygon])` depending on which members are defined.
+- Note that the polygon represents a single coordinate within the coordinate space.
+
 ```js
 {
   "type": "Polygon",
@@ -302,11 +310,11 @@ polygon = xy geojson polygon (can have holes)
 }
 ```
 
-the whole polygon is the smallest unit in terms of range values
-
 #### 3.1.8. PolygonProfile
 
 polygon = xy geojson polygon (can have holes)
+
+- The coordinate space of a PolygonProfile domain object is defined by `([t],z,[polygon])` or `(z,[polygon])` depending on whether `"t"` is defined.
 
 ```js
 {
@@ -323,6 +331,8 @@ polygon = xy geojson polygon (can have holes)
 
 polygon = xy geojson polygon (can have holes)
 
+- The coordinate space of a PolygonProfile domain object is defined by `(t,[z],[polygon])` or `(t,[polygon])` depending on whether `"z"` is defined.
+
 ```js
 {
   "type": "PolygonSeries",
@@ -337,6 +347,8 @@ polygon = xy geojson polygon (can have holes)
 #### 3.1.10. PolygonProfileSeries
 
 polygon = xy geojson polygon (can have holes)
+
+- The coordinate space of a PolygonProfile domain object is defined by `(t,z,[polygon])`.
 
 ```js
 {
