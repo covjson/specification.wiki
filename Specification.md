@@ -131,9 +131,9 @@ Domain               | x | y | z | t | sequence | polygon (xy)
 Grid                 |[M]|[M]|[O]|[O] 
 Profile              | M | M |[M]| O
 PointSeries          | M | M | M |[M]
-Trajectory           |   |   | O |   | \[M\] (txyz)
+Trajectory           |   |   | O |   | \[M\] (txy[z])
 Section              |   |   |[M]|   | \[M\] (txy)
-MultiPointSeries     |   |   | O |[M]| \[M\] (xyz)
+MultiPointSeries     |   |   | O |[M]| \[M\] (xy[z])
 Polygon              |   |   | O | O |          | M
 PolygonSeries        |   |   | O |[M]|          | M
 PolygonProfileSeries |   |   |[M]|[M]|          | M
