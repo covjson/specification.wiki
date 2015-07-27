@@ -242,6 +242,7 @@ Example with z defined separately as constant value:
 - A Section domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
 - The coordinate space of a Section domain object is defined by `(z,sequence)`.
 
+Example:
 ```js
 {
   "type": "Section",
@@ -310,6 +311,7 @@ Polygons are defined equally to GeoJSON, except that they can only contain `[x,y
 - The coordinate space of a Polygon domain object is defined by `([t],[z],[polygon])`, `([t],[polygon])`, `([z],[polygon])`, or `([polygon])` depending on which members are defined.
 - Note that the polygon represents a single coordinate within the coordinate space.
 
+Example:
 ```js
 {
   "type": "Polygon",
@@ -328,6 +330,7 @@ Polygons are defined equally to GeoJSON, except that they can only contain `[x,y
 - A PolygonProfile domain object may have the member `"t"` where the value is a coordinate value.
 - The coordinate space of a PolygonProfile domain object is defined by `([t],z,[polygon])` or `(z,[polygon])` depending on whether `"t"` is defined.
 
+Example:
 ```js
 {
   "type": "PolygonProfile",
@@ -346,6 +349,7 @@ Polygons are defined equally to GeoJSON, except that they can only contain `[x,y
 - A PolygonProfile domain object may have the member `"z"` where the value is a coordinate value.
 - The coordinate space of a PolygonProfile domain object is defined by `(t,[z],[polygon])` or `(t,[polygon])` depending on whether `"z"` is defined.
 
+Example:
 ```js
 {
   "type": "PolygonSeries",
@@ -363,6 +367,7 @@ Polygons are defined equally to GeoJSON, except that they can only contain `[x,y
 - A PolygonProfileSeries domain object must have the members `"t"` and `"z"` where the value of each is a non-empty array of coordinate values.
 - The coordinate space of a PolygonProfile domain object is defined by `(t,z,[polygon])`.
 
+Example:
 ```js
 {
   "type": "PolygonProfileSeries",
