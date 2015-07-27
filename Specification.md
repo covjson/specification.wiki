@@ -153,7 +153,7 @@ O = Optional, single coordinate in coordinate space
 - A Grid domain object must have the members `"x"` and `"y"` where the value of each is a non-empty array of coordinate values.
 - A Grid domain object may have the member `"z"` where the value is a non-empty array of coordinate values.
 - A Grid domain object may have the member `"t"` where the value is a non-empty array of coordinate values.
-- The coordinate space of a Grid domain object is defined by `(t,z,y,x)`, or `(t,y,x)`, or `(z,y,x)`, or `(y,x)`, depending on which members are defined.
+- The coordinate space of a Grid domain object is defined by `[t,z,y,x]`, or `[t,y,x]`, or `[z,y,x]`, or `[y,x]`, depending on which members are defined.
 
 Example:
 ```js
@@ -171,7 +171,7 @@ Example:
 - A Profile domain object must have the members `"x"` and `"y"` where each has a coordinate value.
 - A Profile domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
 - A Profile domain object may have the member `"t"` where the value is a coordinate value.
-- The coordinate space of a Profile domain object is defined by `([t],z,[y],[x])`, or `(z,[y],[x])`, depending on whether `"t"` is defined.
+- The coordinate space of a Profile domain object is defined by `[[t],z,[y],[x]]` or `[z,[y],[x]]`, depending on whether `"t"` is defined.
 
 Example:
 ```js
@@ -189,7 +189,7 @@ Example:
 - A PointSeries domain object must have the members `"x"` and `"y"` where each has a coordinate value.
 - A PointSeries domain object may have the member `"z"` where the value is a coordinate value.
 - A PointSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
-- The coordinate space of a PointSeries domain object is defined by `(t,[z],[y],[x])`, or `(t,[y],[x])`, depending on whether `"z"` is defined.
+- The coordinate space of a PointSeries domain object is defined by `[t,[z],[y],[x]]` or `[t,[y],[x]]`, depending on whether `"z"` is defined.
 
 Example:
 ```js
@@ -207,7 +207,7 @@ Example:
 - A Point domain object must have the members `"x"` and `"y"` where each has a coordinate value.
 - A Point domain object may have the member `"z"` where the value is a coordinate value.
 - A Point domain object may have the member `"t"` where the value is a coordinate value.
-- The coordinate space of a Point domain object is defined by `([t],[z],[y],[x])`, or `([t],[y],[x])`, or `([z],[y],[x])`, or `([y],[x])`, depending on which members are defined.
+- The coordinate space of a Point domain object is defined by `[[t],[z],[y],[x]]` or `[[t],[y],[x]]`, or `[[z],[y],[x]]` or `[[y],[x]]`, depending on which members are defined.
 
 Example:
 ```js
@@ -224,7 +224,7 @@ Example:
 
 - A Trajectory domain object must have the member `"sequence"` where the value is an array and each element is an array `[t,x,y,z]` or `[t,x,y]` where each of `t`, `x`, `y`, and `z` is a coordinate value.
 - A Trajectory domain object may have the member `"z"` if the `"sequence"` member does not include a z-component. The value of `"z"` is a coordinate value.
-- The coordinate space of a Trajectory domain object is defined by `(sequence)`, or `([z],sequence)`, depending on whether `"z"` is defined.
+- The coordinate space of a Trajectory domain object is defined by `[sequence]`, or `[[z],sequence]`, depending on whether `"z"` is defined.
 
 **TODO** if t is not optional here, why should it be optional for others?
 
@@ -266,7 +266,7 @@ Example with z defined separately as constant value:
 
 - A Section domain object must have the member `"sequence"` where the value is an array and each element is an array `[t,x,y]` where each of `t`, `x`, and `y` is a coordinate value.
 - A Section domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
-- The coordinate space of a Section domain object is defined by `(z,sequence)`.
+- The coordinate space of a Section domain object is defined by `[z,sequence]`.
 
 Example:
 ```js
@@ -285,7 +285,7 @@ Example:
 - A MultiPointSeries domain object must have the member `"sequence"` where the value is an array and each element is an array `[x,y,z]` or `[x,y]` where each of `x`, `y`, and `z` is a coordinate value.
 - A MultiPointSeries domain object may have the member `"z"` if the `"sequence"` member does not include a z-component. The value of `"z"` is a coordinate value.
 - A MultiPointSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
-- The coordinate space of a MultiPointSeries domain object is defined by `(t,sequence)` or `(t,[z],sequence)`, depending on whether `"z"` is defined.
+- The coordinate space of a MultiPointSeries domain object is defined by `[t,sequence]` or `[t,[z],sequence]`, depending on whether `"z"` is defined.
 
 Example:
 ```js
@@ -333,7 +333,7 @@ Polygons are defined equally to GeoJSON, except that they can only contain `[x,y
 - A Polygon is an array of LinearRing arrays. For Polygons with multiple rings, the first must be the exterior ring and any others must be interior rings or holes.
 - A Polygon domain object must have the member `"polygon"` where the value is a Polygon.
 - A Polygon domain object may have the members `"t"` and `"z"` where the value of each is a coordinate value.
-- The coordinate space of a Polygon domain object is defined by `([t],[z],[polygon])`, `([t],[polygon])`, `([z],[polygon])`, or `([polygon])` depending on which members are defined.
+- The coordinate space of a Polygon domain object is defined by `[[t],[z],[polygon]]`, `[[t],[polygon]]`, `[[z],[polygon]]`, or `[[polygon]]`, depending on which members are defined.
 - Note that the polygon represents a single coordinate within the coordinate space.
 
 Example:
@@ -353,7 +353,7 @@ Example:
 - A PolygonProfile domain object must have the member `"polygon"` where the value is a Polygon.
 - A PolygonProfile domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
 - A PolygonProfile domain object may have the member `"t"` where the value is a coordinate value.
-- The coordinate space of a PolygonProfile domain object is defined by `([t],z,[polygon])` or `(z,[polygon])` depending on whether `"t"` is defined.
+- The coordinate space of a PolygonProfile domain object is defined by `[[t],z,[polygon]]` or `[z,[polygon]]`, depending on whether `"t"` is defined.
 
 Example:
 ```js
@@ -372,7 +372,7 @@ Example:
 - A PolygonSeries domain object must have the member `"polygon"` where the value is a Polygon.
 - A PolygonSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
 - A PolygonProfile domain object may have the member `"z"` where the value is a coordinate value.
-- The coordinate space of a PolygonProfile domain object is defined by `(t,[z],[polygon])` or `(t,[polygon])` depending on whether `"z"` is defined.
+- The coordinate space of a PolygonProfile domain object is defined by `[t,[z],[polygon]]` or `[t,[polygon]]` depending on whether `"z"` is defined.
 
 Example:
 ```js
@@ -390,7 +390,7 @@ Example:
 
 - A PolygonProfileSeries domain object must have the member `"polygon"` where the value is a Polygon.
 - A PolygonProfileSeries domain object must have the members `"t"` and `"z"` where the value of each is a non-empty array of coordinate values.
-- The coordinate space of a PolygonProfile domain object is defined by `(t,z,[polygon])`.
+- The coordinate space of a PolygonProfile domain object is defined by `[t,z,[polygon]]`.
 
 Example:
 ```js
