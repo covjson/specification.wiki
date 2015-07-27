@@ -130,7 +130,8 @@ Domain               | x | y | z | t | sequence | polygon (xy)
 ---------------------|---|---|---|---|----------|-------------
 Grid                 |[M]|[M]|[O]|[O] 
 Profile              | M | M |[M]| O
-PointSeries          | M | M | M |[M]
+PointSeries          | M | M | O |[M]
+Point                | M | M | O | O
 Trajectory           |   |   | O |   | \[M\] (txy[z])
 Section              |   |   |[M]|   | \[M\] (txy)
 MultiPointSeries     |   |   | O |[M]| \[M\] (xy[z])
