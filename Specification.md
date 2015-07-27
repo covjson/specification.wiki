@@ -139,13 +139,13 @@ PolygonSeries        |   |   | O |[M]|          | M
 PolygonProfileSeries |   |   |[M]|[M]|          | M
 
 
-M = Mandatory, single coordinate space coordinate
+M = Mandatory, single coordinate in coordinate space
 
-O = Optional, single coordinate space coordinate
+O = Optional, single coordinate in coordinate space
 
-[M] = Mandatory, array of coordinate space coordinates
+[M] = Mandatory, array of coordinates in coordinate space
 
-[O] = Optional, array of coordinate space coordinates
+[O] = Optional, array of coordinates in coordinate space
 
 
 #### 3.1.1. Grid
