@@ -131,6 +131,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Grid domain object may have the member `"t"` where the value is a non-empty array of coordinate values.
 - The coordinate space of a Grid domain object is defined by `(t,z,y,x)`, or `(t,y,x)`, or `(z,y,x)`, or `(y,x)`, depending on which members are defined.
 
+Example:
 ```js
 {
   "type": "Grid",
@@ -148,6 +149,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Profile domain object may have the member `"t"` where the value is a coordinate value.
 - The coordinate space of a Profile domain object is defined by `([t],z,[y],[x])`, or `(z,[y],[x])`, depending on whether `"t"` is defined.
 
+Example:
 ```js
 {
   "type": "Profile",
@@ -165,6 +167,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A PointSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
 - The coordinate space of a PointSeries domain object is defined by `(t,[z],[y],[x])`, or `(t,[y],[x])`, depending on whether `"z"` is defined.
 
+Example:
 ```js
 {
   "type": "PointSeries",
@@ -182,6 +185,7 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 - A Point domain object may have the member `"t"` where the value is a coordinate value.
 - The coordinate space of a Point domain object is defined by `([t],[z],[y],[x])`, or `([t],[y],[x])`, or `([z],[y],[x])`, or `([y],[x])`, depending on which members are defined.
 
+Example:
 ```js
 {
   "type": "Point",
