@@ -300,8 +300,13 @@ Example with z defined separately as constant value:
 
 #### 3.1.7. Polygon
 
-polygon = xy geojson polygon (can have holes)
+Polygons are defined equally to GeoJSON, except that they can only contain `[x,y]` positions (and not `z` or additional dimensions).
 
+- A LinearRing is an array of 4 or more `[x,y]` arrays where each of `x` and `y` is a coordinate value. The first and last `[x,y]` elements are identical.
+- A Polygon is an array of LinearRing arrays. For Polygons with multiple rings, the first must be the exterior ring and any others must be interior rings or holes.
+- A Polygon domain object must have the member `"polygon"` where the value is a Polygon.
+- A Polygon domain object may have the member `"t"` where the value is a coordinate value.
+- A Polygon domain object may have the member `"z"` where the value is a coordinate value.
 - The coordinate space of a Polygon domain object is defined by `([t],[z],[polygon])`, `([t],[polygon])`, `([z],[polygon])`, or `([polygon])` depending on which members are defined.
 - Note that the polygon represents a single coordinate within the coordinate space.
 
@@ -318,8 +323,9 @@ polygon = xy geojson polygon (can have holes)
 
 #### 3.1.8. PolygonProfile
 
-polygon = xy geojson polygon (can have holes)
-
+- A PolygonProfile domain object must have the member `"polygon"` where the value is a Polygon.
+- A PolygonProfile domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
+- A PolygonProfile domain object may have the member `"t"` where the value is a coordinate value.
 - The coordinate space of a PolygonProfile domain object is defined by `([t],z,[polygon])` or `(z,[polygon])` depending on whether `"t"` is defined.
 
 ```js
@@ -335,8 +341,9 @@ polygon = xy geojson polygon (can have holes)
 
 #### 3.1.9. PolygonSeries
 
-polygon = xy geojson polygon (can have holes)
-
+- A PolygonSeries domain object must have the member `"polygon"` where the value is a Polygon.
+- A PolygonSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
+- A PolygonProfile domain object may have the member `"z"` where the value is a coordinate value.
 - The coordinate space of a PolygonProfile domain object is defined by `(t,[z],[polygon])` or `(t,[polygon])` depending on whether `"z"` is defined.
 
 ```js
@@ -352,8 +359,8 @@ polygon = xy geojson polygon (can have holes)
 
 #### 3.1.10. PolygonProfileSeries
 
-polygon = xy geojson polygon (can have holes)
-
+- A PolygonProfileSeries domain object must have the member `"polygon"` where the value is a Polygon.
+- A PolygonProfileSeries domain object must have the members `"t"` and `"z"` where the value of each is a non-empty array of coordinate values.
 - The coordinate space of a PolygonProfile domain object is defined by `(t,z,[polygon])`.
 
 ```js
