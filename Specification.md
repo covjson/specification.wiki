@@ -132,13 +132,13 @@ Grid                 |[M]|[M]|[O]|[O]
 Profile              | M | M |[M]| O
 PointSeries          | M | M | O |[M]
 Point                | M | M | O | O
+PolygonProfileSeries |   |   |[M]|[M]|          | M
+PolygonProfile       |   |   |[M]| O |          | M
+PolygonSeries        |   |   | O |[M]|          | M
+Polygon              |   |   | O | O |          | M
 Trajectory           |   |   | O |   | \[M\] (txy[z])
 Section              |   |   |[M]|   | \[M\] (txy)
 MultiPointSeries     |   |   | O |[M]| \[M\] (xy[z])
-Polygon              |   |   | O | O |          | M
-PolygonProfile       |   |   |[M]| O |          | M
-PolygonSeries        |   |   | O |[M]|          | M
-PolygonProfileSeries |   |   |[M]|[M]|          | M
 
 
 M = Mandatory, single coordinate in coordinate space
