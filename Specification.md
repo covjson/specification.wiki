@@ -194,8 +194,6 @@ TODO CRS84 is 2D only! either we have separate horizontal CRS = CRS84 and vertic
 
 #### 3.1.5. Trajectory
 
-sequence element order is txyz with z optional
-
 - A Trajectory domain object must have the member `"sequence"` where the value is an array and each element is an array `[t,x,y,z]` or `[t,x,y]` where each of t, x, y, and z is a coordinate value.
 - A Trajectory domain object may have the member `"z"` if the `"sequence"` member does not include a z-component. The value of `"z"` is a coordinate value.
 - The coordinate space of a Trajectory domain object is defined by `(sequence)`, or `([z],sequence)`, depending on whether `"z"` is defined.
@@ -236,8 +234,8 @@ Example with z defined separately as constant value:
 
 #### 3.1.6. Section
 
-sequence element order is txy
-
+- A Section domain object must have the member `"sequence"` where the value is an array and each element is an array `[t,x,y]` where each of t, x, and y is a coordinate value.
+- A Section domain object must have the member `"z"` where the value is a non-empty array of coordinate values.
 - The coordinate space of a Section domain object is defined by `(z,sequence)`.
 
 ```js
@@ -253,10 +251,12 @@ sequence element order is txy
 
 #### 3.1.3. MultiPointSeries
 
-sequence element order is xyz
-
+- A MultiPointSeries domain object must have the member `"sequence"` where the value is an array and each element is an array `[x,y,z]` or `[x,y]` where each of x, and y is a coordinate value.
+- A MultiPointSeries domain object may have the member `"z"` if the `"sequence"` member does not include a z-component. The value of `"z"` is a coordinate value.
+- A MultiPointSeries domain object must have the member `"t"` where the value is a non-empty array of coordinate values.
 - The coordinate space of a MultiPointSeries domain object is defined by `(t,sequence)` or `(t,[z],sequence)`, depending on whether `"z"` is defined.
 
+Example:
 ```js
 {
   "type": "MultiPointSeries",
@@ -268,8 +268,7 @@ sequence element order is xyz
 }
 ```
 
-z is optional:
-
+Example without z:
 ```js
 {
   "type": "MultiPointSeries",
@@ -281,8 +280,8 @@ z is optional:
 }
 ```
 
-z can be defined separately if single value:
 
+Example with z defined separately as constant value:
 ```js
 {
   "type": "MultiPointSeries",
